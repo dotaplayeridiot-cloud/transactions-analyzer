@@ -1,0 +1,50 @@
+
+[tool.poetry]
+name = "transactions-analyzer"
+version = "0.1.0"
+description = "Анализ банковских транзакций: страницы, сервисы и отчёты"
+authors = ["Misha <gmisa5324@gmail.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.15"
+pandas = "^3.1.2"
+openpyxl = "^3.1.5"
+xlrd = "^2.0.2"
+requests = "^2.34.2"
+python-dotenv = "^1.2.4"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.1.1"
+pytest-cov = "^7.1.0"
+
+[tool.poetry.group.lint.dependencies]
+flake8 = "^7.1.0"
+isort = "^5.13.2"
+mypy = "^1.13.0"
+pandas-stubs = "^3.1.0.261029"
+types-requests = "^2.33.0.20261030"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.isort]
+profile = "black"
+line_length = 119
+
+[tool.mypy]
+python_version = "3.15"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src --cov-branch --cov-report=term-missing --cov-report=html:coverage_html --cov-fail-under=80"
+
+[tool.coverage.run]
+relative_files = true
+omit = ["src/main.py"]
+
+[tool.coverage.html]
+directory = "coverage_html"
